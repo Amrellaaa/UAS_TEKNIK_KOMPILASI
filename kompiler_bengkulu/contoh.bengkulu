@@ -1,0 +1,100 @@
+// ================================================
+// Contoh Program Baso Bengkulu
+// Kompiler Mini Baso Bengkulu v1.0
+// ================================================
+
+/*
+   Program ini menampilkan fitur lengkap
+   dari Kompiler Mini Baso Bengkulu
+*/
+
+// === FUNGSI DASAR ===
+
+// Menghitung faktorial secaro rekursif
+buat faktorial(n) {
+    kalau (n <= 1) {
+        balik 1;
+    }
+    balik n * faktorial(n - 1);
+}
+
+// Menghitung bilangan Fibonacci
+buat fibonacci(n) {
+    kalau (n <= 1) {
+        balik n;
+    }
+    balik fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+// Mengecek bilangan primo
+buat cek_primo(n) {
+    kalau (n < 2) {
+        balik salah;
+    }
+    angko i = 2;
+    selagi (i * i <= n) {
+        kalau (n % i == 0) {
+            balik salah;
+        }
+        i = i + 1;
+    }
+    balik benar;
+}
+
+// === PROGRAM UTAMO ===
+
+tampilkan("==============================");
+tampilkan("  PROGRAM BASO BENGKULU");
+tampilkan("==============================");
+
+// Deklarasi variabel
+tulisan namo = "Kompiler Bengkulu";
+angko versi = 1;
+desimal akurasi = 99.9;
+
+tampilkan("Namo:", namo);
+tampilkan("Versi:", versi);
+tampilkan("Akurasi:", akurasi, "%");
+
+// Test faktorial
+tampilkan("\n--- Faktorial ---");
+angko i = 1;
+selagi (i <= 8) {
+    tampilkan(i, "! =", faktorial(i));
+    i = i + 1;
+}
+
+// Test Fibonacci
+tampilkan("\n--- Fibonacci ---");
+angko j = 0;
+selagi (j < 12) {
+    tampilkan("F(", j, ") =", fibonacci(j));
+    j = j + 1;
+}
+
+// Test primo
+tampilkan("\n--- Bilangan Primo sampai 50 ---");
+angko k = 2;
+selagi (k <= 50) {
+    kalau (cek_primo(k)) {
+        tampilkan(k, "adalah bilangan primo");
+    }
+    k = k + 1;
+}
+
+// Kondisi bersarang
+tampilkan("\n--- Klasifikasi Nilai ---");
+angko nilai = 75;
+kalau (nilai >= 90) {
+    tampilkan("Nilai:", nilai, "-> Sangat Bagus (A)");
+} kalau_lain (nilai >= 80) {
+    tampilkan("Nilai:", nilai, "-> Bagus (B)");
+} kalau_lain (nilai >= 70) {
+    tampilkan("Nilai:", nilai, "-> Cukup (C)");
+} kalau_lain (nilai >= 60) {
+    tampilkan("Nilai:", nilai, "-> Kurang (D)");
+} lain {
+    tampilkan("Nilai:", nilai, "-> Tidak Lulus (E)");
+}
+
+tampilkan("\n✓ Program Selesai!");
